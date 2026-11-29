@@ -22,9 +22,6 @@ for SWITCH in RUN_MIGRATIONS RUN_SCHEDULER RUN_QUEUE_WORKER; do
     fi
 done
 
-# Ensure proper permissions
-chown -R www-data:www-data storage bootstrap/cache
-
 # Check if running in dev environment
 IS_DEV=false
 if [ "$APP_ENV" = "local" ] || [ "$APP_DEBUG" = "true" ]; then
@@ -58,6 +55,10 @@ if [ "$RUN_MIGRATIONS" = "true" ]; then
 else
     echo "RUN_MIGRATIONS=false, skipping migrations"
 fi
+
+# Hand storage to the user php-fpm, the queue worker and the scheduler run as. Last, because the commands above run as root and
+# create directories on their first run (a package's cache below storage/framework/cache, for one) that php-fpm must write to.
+chown -R www-data:www-data storage bootstrap/cache
 
 # Supervisor runs php-fpm and, where switched on, the queue worker and the scheduler
 echo "Starting Supervisor..."
