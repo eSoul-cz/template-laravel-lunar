@@ -4,7 +4,7 @@
 #   base            php-fpm-laravel base image + Supervisor + Composer
 #   php_dependencies  production Composer packages (cached while composer.json/lock do not change)
 #   php_builder     application code, autoloader, Wayfinder/Filament generated files, Laravel caches
-#   node_build      Vite build; needs the generated Wayfinder files from php_builder, not PHP itself
+#   node_build      Vite build; needs the files generated in php_builder (Wayfinder), not PHP itself
 #   app             runtime image
 FROM rg.fr-par.scw.cloud/esoul-starters/php-fpm-laravel:8.5 AS base
 
@@ -49,6 +49,9 @@ RUN composer dump-autoload --no-dev --optimize --no-interaction \
     && php artisan view:cache \
     && php artisan storage:link
 
+# Addons add their build steps (`RUN ...`) here, after the generated files and the caches (a slot of the template; keep this line)
+# @esoul-slot php-build
+
 
 FROM node:26-alpine AS node_build
 
@@ -64,10 +67,10 @@ WORKDIR /var/www
 COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml .npmrc ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
-# Application code with the generated Wayfinder files. The Vite plugin would call PHP to generate them
-# again, this image has none, so tell it they exist.
+# Application code with the files generated in the PHP stage (Wayfinder). A Vite plugin would call PHP to generate
+# them again, this image has none, so tell it they exist.
 COPY --from=php_builder /var/www /var/www
-ENV WAYFINDER_TYPES_PREGENERATED=true
+ENV PHP_ARTIFACTS_PREGENERATED=true
 RUN pnpm run build
 
 

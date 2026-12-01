@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->replace(FrameworkTrustProxies::class, TrustProxies::class);
 
         $middleware->web(append: [
+            // @esoul-slot web-middleware
             HandleInertiaRequests::class,
             // Caps the preload `Link` headers of a page: a safety net against oversized FastCGI response headers, not a budget.
             AddLinkHeadersForPreloadedAssets::using(limit: 25),

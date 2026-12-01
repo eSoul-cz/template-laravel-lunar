@@ -6,13 +6,14 @@ import laravel from 'laravel-vite-plugin';
 import { globSync } from 'node:fs';
 import path from 'path';
 import { defineConfig, loadEnv } from 'vite';
+// @esoul-slot vite-imports
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), '');
     const parsedVitePort = Number(env.VITE_PORT);
     const vitePort = Number.isFinite(parsedVitePort) && parsedVitePort > 0 ? parsedVitePort : 5173;
-    // The production image generates the Wayfinder files in its PHP stage; its Node stage has no PHP to run the plugin.
-    const wayfinderTypesArePreGenerated = process.env.WAYFINDER_TYPES_PREGENERATED === 'true';
+    // The production image generates every file a Vite plugin would call PHP for (the Wayfinder files) in its PHP stage; its Node stage has no PHP.
+    const phpArtifactsArePreGenerated = process.env.PHP_ARTIFACTS_PREGENERATED === 'true';
     // A Filament panel theme (`php artisan make:filament-theme`) is a Vite entry of its own; every one that exists is built.
     const filamentThemes = globSync('resources/css/filament/*/theme.css').sort();
 
@@ -38,6 +39,7 @@ export default defineConfig(({ mode }) => {
             }),
             inertia(),
             tailwindcss(),
+            // @esoul-slot vite-plugins
             vue({
                 template: {
                     transformAssetUrls: {
@@ -46,7 +48,7 @@ export default defineConfig(({ mode }) => {
                     },
                 },
             }),
-            wayfinderTypesArePreGenerated ? null : wayfinder({ formVariants: true }),
+            phpArtifactsArePreGenerated ? null : wayfinder({ formVariants: true }),
         ],
         resolve: {
             alias: {
