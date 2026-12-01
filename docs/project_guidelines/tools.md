@@ -98,7 +98,7 @@ pnpm tsc
 pnpm test
 ```
 
-- When the frontend uses Wayfinder, CI generates the route modules (`php artisan wayfinder:generate`, with `WAYFINDER_TYPES_PREGENERATED=true` set) before `pnpm tsc` and `pnpm build`; without them the typecheck fails on missing imports.
+- When the frontend uses Wayfinder, CI generates the route modules (`php artisan wayfinder:generate`, with `PHP_ARTIFACTS_PREGENERATED=true` set: it tells the Vite plugins that the PHP stage already generated every file they would call PHP for) before `pnpm tsc` and `pnpm build`; without them the typecheck fails on missing imports.
 
 ## Static analysis
 

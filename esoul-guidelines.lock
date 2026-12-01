@@ -1,6 +1,6 @@
 {
     "schema_version": 2,
-    "package_version": "v0.8.0",
+    "package_version": "v0.9.0",
     "layers": [
         "general",
         "framework/laravel",
@@ -126,12 +126,12 @@
         },
         "docs/project_guidelines/tools.md": {
             "block": "tools",
-            "sha256": "aa6e2a9219e3a96f243948737909a94f6d10871c8dc5fa7a832b2c5b28c53be6",
+            "sha256": "503d8c9c98a0eb206a7b6bf768346043c9428ce11494ea17f3a2af7644734163",
             "sources": {
                 "framework/laravel/tools.md": "5d9d25251a42cccf927c317eab4000604658e4d3d2ab2245954b7774bc79eac7",
                 "package/mariadb/tools.md": "f827d6e7684c002b5352f5f2e2c304298dc0f77060e8cb6db1ecc6455556a971",
                 "package/mutation-testing/tools.md": "edca9fbe3c3b1b910f01124c354b664f848dfdc15ff7718807456460855fbe5a",
-                "package/laravel-inertia/tools.md": "4d2e5b54fe453525736de44a1c2535dbbcd72c74e39f816c80e0b6fec05f050d"
+                "package/laravel-inertia/tools.md": "9c330bec7730ed1704a08105a796df6533e4d5f0090b4edc5cbd889fb43277d2"
             }
         },
         "docs/project_guidelines/workflow.md": {
