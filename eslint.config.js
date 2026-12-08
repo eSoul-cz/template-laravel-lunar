@@ -7,9 +7,13 @@ export default defineConfigWithVueTs(
     vue.configs['flat/essential'],
     vueTsConfigs.recommended,
     {
+        // `.agents`, `.claude` and `.codex` hold the installed agent skills (eSoul skills installer), not project code.
         // `tmp/` is the tool cache (Pint, PHPStan, Prettier, ESLint); in CI the package manager's own files live there as well.
         // Generated code is not linted: resources/js/design-system/ui/* by the shadcn-vue CLI, actions|routes|wayfinder by Wayfinder.
         ignores: [
+            '.agents/',
+            '.claude/',
+            '.codex/',
             'vendor',
             'node_modules',
             'public',
