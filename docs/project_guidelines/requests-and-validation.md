@@ -83,6 +83,8 @@ A form request MUST NOT write: no create, update or delete, no queued job, expor
 
 A partial update tells "field not sent" from "field cleared", so a user can empty a value. The request tells the two apart (`$this->has('field')` or `array_key_exists`), and the mapping method hands the command a distinct "not sent" state (for example an `Optional` wrapper) instead of `null`, so the handler leaves an unsent field unchanged and empties a cleared one. A test covers both: the field absent keeps the stored value, the field sent empty clears it.
 
+An edit sends only the fields the user changed. The handler merges them onto the row it reads under the lock ([cqrs.md](cqrs.md#writing-commands)), never writes back the record as the form loaded it, so a field another request changed in the meantime keeps its new value.
+
 ## Mapping to commands and queries
 
 - **A form request SHOULD map itself to a DTO through a public `to<Something>()` method**: `toCommand()` generally (a command is an interfaced DTO), `toQuery()` for a query, `to<Dto>()` for another DTO (for example `toFilter()`). The method builds the DTO from the validated scalars, and the controller dispatches what it returns (`$request->toCommand()`) instead of reading the request's fields itself. The DTO's constructor does not take the request. A public static factory method on the command (`fromRequest()`) is also valid, but not recommended: a command in `App\Domain\CQRS` then depends on a request of `App\Infrastructure` ([architecture.md](architecture.md#dependency-direction)). See [Constructing commands and queries](cqrs.md#constructing-commands-and-queries).

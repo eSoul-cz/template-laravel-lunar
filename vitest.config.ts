@@ -34,6 +34,8 @@ export default defineConfig({
             TZ: 'Europe/Prague',
         },
         environment: 'node',
+        // The styling addons ship the tests of their own files; without any, `pnpm test` still passes.
+        passWithNoTests: true,
         projects: [
             {
                 extends: true,

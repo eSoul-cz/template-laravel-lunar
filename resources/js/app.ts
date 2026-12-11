@@ -1,7 +1,8 @@
-import '../css/app.css';
-
 import { createInertiaApp } from '@inertiajs/vue3';
 import { createApp, h } from 'vue';
+// @esoul-addon design-system
+import '../css/app.css';
+// @esoul-addon-end design-system
 // @esoul-slot app-imports
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';

@@ -1,5 +1,7 @@
 <template>
-    <main class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-12">
-        <slot />
+    <main class="app-center" data-width="narrow">
+        <div class="app-stack">
+            <slot />
+        </div>
     </main>
 </template>

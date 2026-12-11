@@ -107,7 +107,7 @@ A pull request that changes behaviour MUST contain a test that fails without the
 
 ## Regression tests
 
-- A bug fix MUST come with a regression test that **fails without the fix**. Run it against the unfixed code once and say so in the pull request.
+- A bug fix MUST come with a regression test that **fails without the fix**. Run it against the unfixed code once and say so in the pull request description in one line: `reverted <change> → <test> fails`. The line is written once, not repeated in every review round. A fix made for a review finding needs a regression test, and its line, only when it fixes a bug ([More tests are not more safety](#more-tests-are-not-more-safety)).
 - The test is named after the behaviour, not the ticket: a reader who never saw the issue has to understand what is protected.
 - The regression test sits at the layer where the bug was observable to its caller, not only in the unit that was patched.
 - A regression test is never deleted as part of unrelated cleanup.
@@ -432,6 +432,20 @@ Operating notes:
 <!-- from: package/lunar -->
 - Admin tests live in `tests/Feature/Admin`. They authenticate as a Lunar `Staff` on the `staff` guard and use Livewire or Filament testing helpers against the project's own class.
 - Lunar's built-in resources are not re-tested.
+
+## Design-system tests
+
+<!-- from: package/design-system -->
+A test belongs where the behaviour is written. A widget's behaviour is tested by its spec; a component that only composes other components has none.
+
+- **A copied widget carries its spec.** Each widget of the kit (dialog, menu, combobox, date picker and the like) comes with `<Name>.a11y.spec.ts` beside it: a Playwright test of the keyboard contract of its APG pattern (Tab, arrows, Home and End, Escape, Enter and Space, focus return) and an `@axe-core/playwright` scan of every story state (closed, open, disabled, invalid). `pnpm test:a11y` runs the specs in Chromium, Firefox and WebKit against the built Storybook (`pnpm storybook:build` first); the axe run scans each story as its own test, listed from `storybook-static/index.json`. They run on a developer's machine, **never in the project's CI** (Jenkins) and never from a Jenkinsfile.
+- **A project that changes a widget's behaviour re-runs its spec locally** and records the result in the pull request (what ran, in which engines, pass or fail). Behaviour means the keyboard map, focus management, roles, states and properties; a change of look only needs the visual review below. A behaviour the project adds to the widget gets a case in the spec.
+- **A project's own widget is tested the same way** ([Project interactive components](frontend.md#project-interactive-components)): its `<Name>.a11y.spec.ts` holds the keyboard contract of the WAI-ARIA pattern it implements (the keys, the focus movement and the focus return the pattern lists) and an axe scan of each state the stories it drives show. It is written with `ui/a11y-harness.ts`, which opens a story of the built Storybook alone (`iframe.html?id=<story>`), so an own widget has at least the story its spec drives whether or not the project has stories for its own components ([Design system](frontend.md#design-system)).
+- **A pure composition has no keyboard or axe test.** A component that only composes other components or native elements, narrows an API, sets a variant, arranges or adds markup shows the behaviour of what it composes or of the browser. Its story, where it has one, is its catalogue entry. A project does not test the markup, variants or styling of a copied component.
+- **Every kit component and every variant has a story** in each state that differs (default, disabled, invalid, loading, empty where they exist). A project's own components have stories only where the project opted in ([Design system](frontend.md#design-system)); an own widget has at least the story its spec drives. The stories are the catalogue, not tests, and the scans above run over them. A pull request that adds a kit-component variant without a story, or a component or variant without one in a project that opted in, is incomplete.
+- **Visual review is against the design.** The built result is compared with the Pencil screenshots of the same frames at **390 and 1440 px**, side by side, before a person reviews it; the comparison states what differs and why. A deliberate difference is recorded on its row in `docs/design-system/` ([Design to component map](frontend.md#design-to-component-map)).
+- A visual review is not an automated screenshot assertion: no test compares pixels against the design, and no test asserts a token value, a class name or a computed style.
+- A failing axe scan or a failing keyboard case of a copied widget is a defect of the project's copy: it is fixed there, not hidden with a disabled rule ([Design-system exceptions](frontend.md#design-system-exceptions)), and a fix that is general is offered back to `app-templates`.
 
 > Local additions go below this managed block. Content outside the block is preserved when the guidelines are synced.
 <!-- esoul-guidelines:end testing -->

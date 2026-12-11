@@ -1,6 +1,6 @@
 {
     "schema_version": 2,
-    "package_version": "v0.9.0",
+    "package_version": "v0.10.0",
     "layers": [
         "general",
         "framework/laravel",
@@ -9,7 +9,8 @@
         "package/inertia-vue",
         "package/laravel-inertia",
         "package/filament",
-        "package/lunar"
+        "package/lunar",
+        "package/design-system"
     ],
     "exclude": [],
     "files": {
@@ -19,26 +20,26 @@
         },
         "docs/project_guidelines/architecture.md": {
             "block": "architecture",
-            "sha256": "c14a5d97fdd9e863d85632a923204c072f541b681fcbcce27fc5443175f9266a",
+            "sha256": "e4b0e6f1d63dc966ed549f9b64789c08d84e0cd644b920a5d43d06e69604b739",
             "sources": {
                 "framework/laravel/architecture.md": "a95924c9634bc70e4c1f79b2106a2e2b3c76e6800b48c4be8b65bee7c00e281c",
                 "package/mariadb/architecture.md": "115b66dddf0fd6a0a55a06ed088dfc5f4e4b88869347333c6e24df07cfa58684",
-                "package/filament/architecture.md": "f264ff94d84d8fd4d43b166b9a676e3aeaa2b1bc511960da3b951860c06dbccf",
+                "package/filament/architecture.md": "2e1effe975511d7becc95c1f4b3961585d160e2e4c16745e3c0dfdfa4789d7d3",
                 "package/lunar/architecture.md": "e83257370d33750040c3e773c1443dde268ee9efd5ee96ef23049bfad8c9ca0d"
             }
         },
         "docs/project_guidelines/code-review.md": {
             "block": "code-review",
-            "sha256": "ab2d7fc84ab2884dbc9106ca297b7cc2c7138042bd64d5013a1ffda3092f7395",
+            "sha256": "31d996e40541563bc927f70fc57af1f154b7e45f9759a68671fd7ddbee39f358",
             "sources": {
-                "general/code-review.md": "45ef58cb71107ea80c6e9781c3f42b74044c997aa9a839f299de0aca3d5ac1df"
+                "general/code-review.md": "cac09491a3bae71300f09b79d3ddc3ceed7e0cf13d108f3ffa732b4b1ea9b01d"
             }
         },
         "docs/project_guidelines/cqrs.md": {
             "block": "cqrs",
-            "sha256": "bf176d670e4b3f038bcced222c000f4bbb43abbb2971d12e02432f476083e45b",
+            "sha256": "49f93b7267274ae039fb2476bf465a928d2b03285a978878928ffce82174023c",
             "sources": {
-                "framework/laravel/cqrs.md": "3b50b636fe0179a6ddb2ce9fadcd6ff4d0144db85fa9f7f3de2d2f456a1eebc0"
+                "framework/laravel/cqrs.md": "2457ea5676a1a7b55f948ef650e39db8be3e9c93430daa0be5a818070e5a9720"
             }
         },
         "docs/project_guidelines/dependencies.md": {
@@ -50,10 +51,10 @@
         },
         "docs/project_guidelines/deployment.md": {
             "block": "deployment",
-            "sha256": "e468bdebd805f5c3bfdd3dd7298f0cda4910f03b34139c0ec994370f96b55a3e",
+            "sha256": "6692c25735b9b3253052eccefe585b05a6093fe0e07dab54d6df3730ab0732eb",
             "sources": {
-                "general/deployment.md": "a3854c3907b94602ea4891198084f21903f2bd7ff7b62152bde36d5527db108a",
-                "framework/laravel/deployment.md": "86704671358db70b0cec9f8a592cb98376999439619d8a2039f64a97095400e4",
+                "general/deployment.md": "50a56bb9cdc3446ae96cbe9a18ba28c5ecfc0ce5e6b352c0ec96f6cf42eb4a40",
+                "framework/laravel/deployment.md": "f93734babbed90ae8aabbf10923985c3e0731a28c4837ceb81872bf70092749f",
                 "package/laravel-inertia/deployment.md": "de0ab78ae24be359b1b783da9b2b73f9d809b3bdc42c098feaeb0ba823135e6f"
             }
         },
@@ -73,17 +74,18 @@
         },
         "docs/project_guidelines/frontend.md": {
             "block": "frontend",
-            "sha256": "a1bd1a1cbf3c874daacb572fd7f3f5e189f8729ca72e546346d033deb32fe18d",
+            "sha256": "29357ea55dd5659bc97aafedd190e3b4fdf64b50c315d5ed5dc5dcd11b763eef",
             "sources": {
-                "framework/laravel/frontend.md": "2944c1b8c0e364aa8c94ce6284e8493ef97430677e93aa0688a3371026484a2c",
-                "package/inertia-vue/frontend.md": "1c2bb386b654ef7d0e36314ae91f9774830b5c8f0255f70c5bb0d61e10129b54",
-                "package/laravel-inertia/frontend.md": "c5024f2b126e10c8742d0342b87de7d8a02bcf72f5fb265dc4ada00938b5f9f6",
-                "package/filament/frontend.md": "497993ee621adcc028f6e85b502da07b70965b064315370e1904fd8c5d064743"
+                "framework/laravel/frontend.md": "f03bc6feeff1810094aa0e7e4c6a73c107197df7cce07cba5f8501f1b5dc6991",
+                "package/inertia-vue/frontend.md": "1cd5239317fb7137cb45814e24aec6cee4591e72fc65870edd7aaa983672b749",
+                "package/laravel-inertia/frontend.md": "81ff0f81036fac0b62f1f388a95fc2892c9711cd08e806e93e34c6d70d74865a",
+                "package/filament/frontend.md": "d5fb0720386cc3e62a7eee402dad5cb5e7987196fa013033d47e4884a4a034af",
+                "package/design-system/frontend.md": "f84298c8d09cd559aaa7d858301cbfd94e7ae00861503e89a725e9022a7c5d4d"
             }
         },
         "docs/project_guidelines/index.md": {
             "block": "index",
-            "sha256": "c5d0fd304a37a315f40322b90399d75e5f0fb6c6c5207dca4a7cbd16377e0c46"
+            "sha256": "efebee3a58305b399cc2b5fdcefcad16106db5055898176293a51ec31fa23f62"
         },
         "docs/project_guidelines/integrations.md": {
             "block": "integrations",
@@ -101,44 +103,46 @@
         },
         "docs/project_guidelines/requests-and-validation.md": {
             "block": "requests-and-validation",
-            "sha256": "632815f39300aae1ee834533fc6744377c6d30a6b11722ecfbb48b0f9385af41",
+            "sha256": "a1ef1a49de839265060dc78294969edfc0b9066e44e93ad6be3420f47f802330",
             "sources": {
-                "framework/laravel/requests-and-validation.md": "1cd4d920cf09dcd3824cc6a098cf67650ce33f819ed02601f20c68f6ecfb55a1"
+                "framework/laravel/requests-and-validation.md": "72d2d9c034194a93070c63a2fc3cac8a795faf50ce51407a7a00037beeb73497"
             }
         },
         "docs/project_guidelines/security-and-data.md": {
             "block": "security-and-data",
-            "sha256": "1fe6d50217e9de743a4132f9c1b8810265d1c998eb244c7b59e383227603d9d8",
+            "sha256": "8035556accb24940ce5401618b904330af54671557dc508fe834eaf3d1c0eb0a",
             "sources": {
-                "general/security-and-data.md": "47e7dfb6021cdebf97ecc04990c5a65680046493734fe83e51e836518764e083"
+                "general/security-and-data.md": "46a78e56d903c79b0e79f1a72bde553a1fea75b00002b106b6555a86c53eeb1a"
             }
         },
         "docs/project_guidelines/testing.md": {
             "block": "testing",
-            "sha256": "9f6b16b80f6cb677bcb3a5e837df98086b28016d79514ad4184941b7a87f5560",
+            "sha256": "e7a2f3284a47f180d7d4f5b87cbdb72919f411a0a8c699772b96097fbc65b335",
             "sources": {
-                "general/testing.md": "816fff945efef9a04a9caf1373e532bcb015c1b7496632dba2d6fc7216e411d6",
+                "general/testing.md": "b61a85fa8d46f50f84f845272a58ae1b24d913d134821b4a9eca9133acafc078",
                 "framework/laravel/testing.md": "ae3df83ab6675f00c5de9dc138752817c1870997dfff2a34b73ed75cf86bebc1",
                 "package/mariadb/testing.md": "61edcbdc8a712416f9985da53ffa84e6761a0ac1964e107d8a13260cd8c91bd7",
                 "package/mutation-testing/testing.md": "2fd4a00c1b15fa664ac1990aa7f3b3d0cbe66029b0d974aee3c5b25990343a2e",
-                "package/lunar/testing.md": "f3a2acd3fa18b196e68a87a9210f1ddbf65e32f2ed49f795cbd9c3d3725904ea"
+                "package/lunar/testing.md": "f3a2acd3fa18b196e68a87a9210f1ddbf65e32f2ed49f795cbd9c3d3725904ea",
+                "package/design-system/testing.md": "5ad0edf95408b83b6edc450098d2166b5f3a4e79fd4308bfd7aad264419aec7d"
             }
         },
         "docs/project_guidelines/tools.md": {
             "block": "tools",
-            "sha256": "503d8c9c98a0eb206a7b6bf768346043c9428ce11494ea17f3a2af7644734163",
+            "sha256": "4a4c4903740802784e0ca194be8ac8836dbdbad1779e72cd095608eb99e8b2c5",
             "sources": {
-                "framework/laravel/tools.md": "5d9d25251a42cccf927c317eab4000604658e4d3d2ab2245954b7774bc79eac7",
+                "framework/laravel/tools.md": "26770f2a0345af4755ac0f549120d1984754a58770beb48d7bca75234f0b4625",
                 "package/mariadb/tools.md": "f827d6e7684c002b5352f5f2e2c304298dc0f77060e8cb6db1ecc6455556a971",
                 "package/mutation-testing/tools.md": "edca9fbe3c3b1b910f01124c354b664f848dfdc15ff7718807456460855fbe5a",
-                "package/laravel-inertia/tools.md": "9c330bec7730ed1704a08105a796df6533e4d5f0090b4edc5cbd889fb43277d2"
+                "package/laravel-inertia/tools.md": "8b52e3a5d4e0047cc4259721508516321dd1b0cc16c2f7f27b10b7d247698b78",
+                "package/design-system/tools.md": "b4464fddddb5454c14b15759c669c8316e9c25f938bfcce2ca0a6e445569bc83"
             }
         },
         "docs/project_guidelines/workflow.md": {
             "block": "workflow",
-            "sha256": "9ae21e4959666b9bc13d653ac1668d9f4833e131b34e501789c510ac9f5c3c30",
+            "sha256": "3630e509c3048d6b0874a0cf7d339edded697850907316fcb94363cebf26c9e6",
             "sources": {
-                "general/workflow.md": "c15581d8178f94efec3749f12f97f13cc966c29ed2c4177d1de6b57999f73188"
+                "general/workflow.md": "912aeb682c11e14232ad2d82fd5a51c85dabbce6fdcd65825a636f54ac3a2415"
             }
         }
     }

@@ -1,8 +1,10 @@
 # pnpm 12 reads only auth, registry, TLS, proxy and `local-address` settings from `.npmrc`; every other project setting lives in this file.
 
 # Dependencies whose install scripts may run; any other package with one fails the install
-# (`ERR_PNPM_IGNORED_BUILDS`) until it is listed here (`pnpm approve-builds`). Nothing needs one today.
-allowBuilds: {}
+# (`ERR_PNPM_IGNORED_BUILDS`) until it is listed here (`pnpm approve-builds`).
+# esbuild: Storybook (the design-system addon) bundles with it; nothing else here needs a build script.
+allowBuilds:
+    esbuild: true
 
 # Supply chain: pnpm only takes package versions that are at least one day old (value in minutes).
 # An urgent security fix can bypass it with `minimumReleaseAgeExclude: ['<package>@<version>']`, with a comment naming the reason.
