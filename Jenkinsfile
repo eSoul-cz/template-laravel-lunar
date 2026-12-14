@@ -10,7 +10,8 @@
 //
 // Adopting the template: set `image` to the release image name of the application (lowercase letters,
 // digits, `_`, `.`, `-`; it is pushed to the `registry` namespace) and, to deploy after the release, add
-// `stack: '<komodo stack>'` to the deploy rule. Without `stack` nothing is deployed.
+// `stack: '<komodo stack>'` to the deploy rule and set `komodoCredentialsId` to the job's own Komodo key. Without
+// `stack` nothing is deployed and the key is not used.
 laravelPipeline(
     image: 'replace-with-app-name',
     nodeImage: 'node:26',
@@ -24,6 +25,10 @@ laravelPipeline(
 
     // Release images are built and pushed from these branches.
     deploy: [[branches: ['main', 'master']]],
+    // The job's own Komodo key, which a rule with `stack` deploys with: a Username with password credential
+    // `komodo-deploy-<repository>` in the job's folder (the API key and secret of a non-admin Komodo service user
+    // `jenkins-<repository>` that may only Execute this job's stacks).
+    komodoCredentialsId: 'komodo-deploy-replace-with-repository',
 
     // Addons add options of the pipeline here (a slot of the template; keep this line).
     // @esoul-slot pipeline-options
