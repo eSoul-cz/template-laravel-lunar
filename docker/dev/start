@@ -48,8 +48,19 @@ if [ "$DB_CONNECTION" = "mariadb" ] || [ "$DB_CONNECTION" = "mysql" ]; then
     done
 fi
 
-as_sail "php artisan optimize:clear"
+# Stale config, route and view caches go first. The cache store may be the database, whose table exists only after the migrations.
+as_sail "php artisan optimize:clear --except=cache"
+
+# The empty APP_KEY= of .env.example reaches the container through env_file and would shadow a key written to .env.
+if [ -z "$APP_KEY" ]; then
+    unset APP_KEY
+    if grep -q '^APP_KEY=$' .env; then
+        as_sail "php artisan key:generate --no-interaction"
+    fi
+fi
+
 as_sail "php artisan migrate --force --no-interaction" || echo "MIGRATION FAILED: the container starts anyway and the schema may be behind the code. Read the output above." >&2
+as_sail "php artisan cache:clear"
 as_sail "php artisan storage:link" || true
 
 exec supervisord -c /etc/supervisor/supervisord.conf

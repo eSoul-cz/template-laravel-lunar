@@ -15,7 +15,8 @@ FROM rg.fr-par.scw.cloud/esoul-starters/php-fpm-laravel:8.5
 ARG WWWUSER=1000
 ARG WWWGROUP=1000
 
-RUN apk add --no-cache supervisor libstdc++ libgcc
+# libatomic: the Node binary from the official image links against it
+RUN apk add --no-cache supervisor libstdc++ libgcc libatomic
 
 # Add Composer
 RUN install-php-extensions @composer
