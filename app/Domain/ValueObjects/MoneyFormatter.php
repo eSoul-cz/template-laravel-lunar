@@ -36,6 +36,20 @@ final readonly class MoneyFormatter
 
     public function format(Money $money): string
     {
+        return $this->render($money, false);
+    }
+
+    /**
+     * Like {@see self::format()}, but a whole amount has no fraction ("1 500 Kč"): for prices on a page, where
+     * "1 500,00 Kč" is noise. An amount with minor units keeps both digits ("1 500,50 Kč").
+     */
+    public function formatCompact(Money $money): string
+    {
+        return $this->render($money, true);
+    }
+
+    private function render(Money $money, bool $dropEmptyFraction): string
+    {
         $rules = self::LOCALES[$this->locale];
 
         [$whole, $fraction] = array_pad(explode('.', ltrim($money->toDecimalString(), '-'), 2), 2, '');
@@ -45,7 +59,7 @@ final readonly class MoneyFormatter
             str_split(strrev($whole), 3),
         )));
 
-        if ($fraction !== '') {
+        if ($fraction !== '' && ! ($dropEmptyFraction && (int) $fraction === 0)) {
             $number .= $rules['decimal'] . $fraction;
         }
 

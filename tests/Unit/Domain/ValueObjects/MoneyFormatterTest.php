@@ -31,10 +31,26 @@ final class MoneyFormatterTest extends TestCase
         yield 'the smallest amount' => ['en', PHP_INT_MIN, Currency::EUR, '-€92,233,720,368,547,758.08'];
     }
 
+    /** @return iterable<string, array{int, string}> */
+    public static function compactFormats(): iterable
+    {
+        yield 'a whole amount has no fraction' => [150_000, "1\u{00A0}500\u{00A0}Kč"];
+        yield 'zero' => [0, "0\u{00A0}Kč"];
+        yield 'one haléř keeps both digits' => [1, "0,01\u{00A0}Kč"];
+        yield 'haléře of a thousand' => [150_050, "1\u{00A0}500,50\u{00A0}Kč"];
+        yield 'a large amount' => [9_999_999_999, "99\u{00A0}999\u{00A0}999,99\u{00A0}Kč"];
+    }
+
     #[DataProvider('formats')]
     public function test_it_formats_from_integer_parts(string $locale, int $minor, Currency $currency, string $expected): void
     {
         self::assertSame($expected, new MoneyFormatter($locale)->format(Money::of($minor, $currency)));
+    }
+
+    #[DataProvider('compactFormats')]
+    public function test_the_compact_format_drops_an_empty_fraction_only(int $minor, string $expected): void
+    {
+        self::assertSame($expected, new MoneyFormatter()->formatCompact(Money::of($minor, Currency::CZK)));
     }
 
     public function test_czech_is_the_default_locale(): void
