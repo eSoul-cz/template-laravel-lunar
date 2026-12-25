@@ -9,10 +9,63 @@
   schedule: ['* 0-5 * * 1'],
   packageRules: [
     {
-      // Patch and minor bumps of dev tooling land together.
-      matchDepTypes: ['devDependencies', 'require-dev'],
-      matchUpdateTypes: ['minor', 'patch'],
-      groupName: 'dev tooling',
+      // Every non-major update (minor, patch, pin, digest) lands in one PR a week, each major update in a PR of its
+      // own; security PRs stay apart. After the rules of config:recommended, so that it also takes in their monorepo
+      // groups.
+      matchUpdateTypes: ['minor', 'patch', 'pin', 'pinDigest', 'digest'],
+      groupName: 'all non-major dependencies',
+      groupSlug: 'all-non-major',
+    },
+    {
+      // An esoul-cz/guidelines update is complete only with `esoul-guidelines sync`, which Renovate cannot run (it
+      // updates Composer without scripts, so post-update-cmd does not run): until then the guidelines check fails. A PR
+      // of its own keeps the weekly batch green; its description says how to finish it.
+      matchPackageNames: ['esoul-cz/guidelines'],
+      groupName: 'eSoul guidelines',
+      prBodyNotes: [
+        '**Finish before merging:** the guidelines check fails until the guidelines are rendered again. On this branch run `composer install` and `vendor/bin/esoul-guidelines sync --no-interaction` (add the layers the release notes name to `esoul-guidelines.json` first), review the changes in `docs/project_guidelines/`, the agent files and `esoul-guidelines.lock`, then commit and push them. Renovate stops updating a branch that has your commit; ticking rebase would drop it.',
+      ],
+    },
+    {
+      // @playwright/test and the Playwright image of the browser tests in the Jenkinsfile (customManagers) move
+      // together, in a PR of their own, so a Playwright update that breaks the browser tests does not hold back the
+      // weekly batch. Last among the rules: it also takes @playwright/test out of the global config's non-major group.
+      matchPackageNames: ['@playwright/test'],
+      groupName: 'Playwright',
     },
   ],
+  customManagers: [
+    {
+      // The Playwright image in the Jenkinsfile ('mcr.microsoft.com/playwright:v1.65.1-noble') must carry the version
+      // of @playwright/test: Renovate updates it as that npm package, to the same version.
+      customType: 'regex',
+      managerFilePatterns: ['/(^|/)Jenkinsfile$/'],
+      matchStrings: ["'mcr\\.microsoft\\.com/playwright:v(?<currentValue>[0-9.]+)-[a-z]+'"],
+      depNameTemplate: '@playwright/test',
+      datasourceTemplate: 'npm',
+    },
+    {
+      // The pnpm that the Dockerfiles and the Jenkinsfile install must be the one of "packageManager" in package.json:
+      // Renovate updates them as the same npm package, in the same PR.
+      customType: 'regex',
+      managerFilePatterns: ['/(^|/)Jenkinsfile$/', '/(^|/)Dockerfile[^/]*$/'],
+      matchStrings: ['pnpm@(?<currentValue>\\d+\\.\\d+\\.\\d+)', 'PNPM_VERSION=(?<currentValue>\\d+\\.\\d+\\.\\d+)'],
+      depNameTemplate: 'pnpm',
+      datasourceTemplate: 'npm',
+    },
+  ],
+  // Weekly refresh of composer.lock and pnpm-lock.yaml, in the same Monday window: it is the only way indirect
+  // (transitive) dependencies, and the security fixes in them, are updated. One PR, reviewed like any other: Renovate
+  // gives lock file maintenance a branch of its own even in a group.
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ['* 0-5 * * 1'],
+  },
+  // A security fix comes as its own PR ("[SECURITY]"), one per package, opened at once: outside the Monday schedule
+  // and the PR limits, and never in a group. GitHub's Dependabot alerts feed it when the repository has them on.
+  vulnerabilityAlerts: {
+    enabled: true,
+  },
+  // The same for direct dependencies from the OSV database, which works without Dependabot alerts.
+  osvVulnerabilityAlerts: true,
 }

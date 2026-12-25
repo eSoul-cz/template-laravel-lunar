@@ -17,3 +17,9 @@ auditConfig:
 # Hoisted to the root node_modules so that tools and editors resolve `@inertiajs/core` (a dependency of @inertiajs/vue3).
 publicHoistPattern:
     - '@inertiajs/core'
+# domutils <= 4.0.2 has high advisories (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr and others), and postcss-html (Stylelint for
+# .vue files) pulls htmlparser2 9, which still depends on domutils 3; Stylelint passes with domutils 4. With the override in
+# place `pnpm why domutils` always shows 4, so check without it: remove the override, `pnpm install`; once
+# `pnpm why domutils` lists no 3.x and `pnpm audit` is clean, leave it out.
+overrides:
+    domutils@3: ^4.1.0

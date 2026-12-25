@@ -2,7 +2,7 @@
 
 <!-- Two to five sentences. What the PR does and why, not a list of files. -->
 
-Closes #
+Closes # <!-- In backend/ or frontend/ of an astro-cms root repository the issues live in the root repository: `Closes <owner>/<root-repo>#<number>`. -->
 
 - **Freelo:** <!-- URL of the paired task, https://app.freelo.io/task/… -->
 - **ADR:** — <!-- or docs/adr/NNNN-… -->
